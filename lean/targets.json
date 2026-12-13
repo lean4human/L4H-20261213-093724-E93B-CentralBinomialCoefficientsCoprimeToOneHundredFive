@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-093724-E93B-CentralBinomialCoefficientsCoprimeToOneHundredFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "193f6d1b942b2e3b01ef66cb692cc2fb23e44818202ac72912cecce2e5c214bf",
+      "source": {
+        "revision": "0e64c31f77004505aa0b771dd1684c7bac687306",
+        "path": "README.md",
+        "sha256": "73714a2c504e5c7b02096337f72a686ee75aa930d7c5b3f863b22e0da7e3f493",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "ErGr80, section 8, printed p. 71, the question immediately after the two-prime result. The central-binomial reading is explicit in Pomerance, section 4, and Yu, Question 1.1.",
+        "prior_credit": "Pomerance and Yu attribute the question to Ronald L. Graham. Erdős, Graham, Ruzsa and Straus proved the two-prime case. Yuguang Tong formalized that case in Lean. Yu gave a conditional affirmative result for the three specified primes."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many natural numbers $n$ for which the central binomial coefficient $\\binom{2n}{n}$ is coprime to $105$?",
+          "title": "Graham’s binomial coefficients problem on coprimality with 105",
+          "value": "A proof would establish that the three no-carry conditions hold simultaneously for arbitrarily large indices. A disproof would establish that all qualifying indices are bounded."
+        },
+        "zh": {
+          "statement": "是否有无穷多个自然数 $n$，使得中心二项式系数 $\\binom{2n}{n}$ 与 $105$ 互素？",
+          "title": "格雷厄姆关于中心二项式系数与 105 互素的问题",
+          "value": "证明将说明，无论给定多大的界，都有超过该界的下标在三种进制下倍加时同时无进位。否证将说明这类下标存在统一上界。"
+        }
+      }
+    }
+  }
 }
