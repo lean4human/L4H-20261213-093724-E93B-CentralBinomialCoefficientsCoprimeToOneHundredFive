@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Pomerance 问列举的 1、10、756 之外是否还有无穷多个。移去这三个下标仍等价于原无穷性，补入零也同理。",
+      "clause": "statement-en",
+      "conclusion": "证明 wishpool_target_prop 即肯定存在任意大的合格下标。证明其否定即给出统一界，其上所有下标都不合格。",
+      "definitions": "centralBinom 的上方是 2n，下方是同一个 n。Coprime 105 表示这个系数与 105 的最大公因数为 1。",
+      "dependencies": "冻结 Lean 定义导入 Mathlib 即可陈述集合谓词。固定 Formal Conjectures 主声明与目标字面相同，其 sorry 证明占位不提供本站回执。",
+      "hypotheses": "英文问句固定 105，唯一参与选择的是自然数下标。没有把 Kummer 的判据、Schanuel 猜想或投影猜想作为前提。",
+      "nonvacuity": "n 为 1 时系数 2 通过互素条件，n 为 2 时系数 6 不通过。这两个局部例子都不决定超越任意自然数界的存在性。",
+      "quantifiers": "Infinite 对满足谓词的自然数集合量化，等价于每个自然数界之上至少有一个合格下标。命题中没有对模数或素数另作全称或存在量化。",
+      "scope_and_credit": "Pomerance 第 4 节明确把原问归于 Graham。1975 年四位作者的二素数结论处理任意两个奇素数，英文原问指定的 105 同时有三个不同的素因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为 0 时，零选零为 1，故零确实是集合成员。改取 Yu 的正整数定义域只会移去这一个点，保留无穷性的真值。",
+      "clause": "assumptions-en",
+      "conclusion": "段落确定 Infinite 所作用的集合。成员条件能把恰好符合英文题面定义的自然数纳入同一个集合。",
+      "definitions": "n.centralBinom.Coprime 105 正对应英文段落的最大公因数等于 1。中心系数由同一个 n 决定上下两个二项式索引。",
+      "dependencies": "这一对应使用 Mathlib 的自然数类型与 Nat.Coprime 定义。兼容正整数版本只用单点集合的有限性。",
+      "hypotheses": "Zero 属于 ℕ 是定义域约定，互素等式是集合成员条件。通过集合括号和谓词即可表达两个约定，无须添加外部假设。",
+      "nonvacuity": "取 n 为 1，最大公因数是 1。取 n 为 2，最大公因数是 3。成员谓词有满足者和违反者。",
+      "quantifiers": "自然数约定适用于集合中每个候选 n。最大公因数条件对同一个 n 作逐点判断，105 在所有判断中都固定。",
+      "scope_and_credit": "英文约定与 Yu 问题 1.1 的正整数口径通过单点差异接合。ErGr80 印本的下标 2 由原稿的出处说明保留。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "把 Yu 的 n 至少为 1 改用含零的自然数只多出合格下标零。任何无穷子集都不会因一个下标的增删而变为有限。",
+      "clause": "statement-zh",
+      "conclusion": "证明方向要求合格下标无界。否证方向要求存在一条统一上界，故个别下标不合格不足以否证目标。",
+      "definitions": "指定 KaTeX 渲染的中文题面将 2n 放在二项式上方、同一个 n 放在下方，常数显示为 105。Lean 谓词采用同一中心系数。",
+      "dependencies": "数学上可借 Kummer 判据读成三种基数下各位均无进位。冻结 Lean 直接使用中心二项式和互素谓词，陈述不依赖该判据的形式化。",
+      "hypotheses": "自然数是下标定义域，105 是题面固定常数。原问未加关于三个进制独立性的前提，Lean 命题也未添加这种前提。",
+      "nonvacuity": "n 为 12 时中心系数 2704156 与 15 互素，却被 7 整除，故二素数实例的成员条件严格弱于中文问句所需条件。",
+      "quantifiers": "中文的无穷多个自然数由集合 Infinite 精确表达。对每个给定上界可另选一个 n，同一 n 必须同时避开 3、5、7 的整除。",
+      "scope_and_credit": "中文题名与 Yu 的问题 1.1 及 Pomerance 第 4 节的 Graham 归属一致。Palomar 的完整形式证明覆盖二素数变体，原问的三素数范围仍待解。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零选零等于 1，所以零满足中文的互素公式。排除零时只删掉一个成员，符合正整数引文的无穷性范围。",
+      "clause": "assumptions-zh",
+      "conclusion": "假设段精确确定哪些下标进入集合。互素等式的左右两边与 Lean 谓词固定后，题面可以直接询问该集合的无穷性。",
+      "definitions": "中文的最大公因数公式以中心二项式为第一个参数、105 为第二个参数，并令结果等于 1。Lean 的 Coprime 关系具有同一含义。",
+      "dependencies": "使用同一版 KaTeX 解码和渲染这一段的 105 与最大公因数公式。数学对应依赖 Mathlib 的自然数互素定义。",
+      "hypotheses": "含零和最大公因数等于 1 都是对象定义。Lean 以 n 的 ℕ 类型和集合谓词表达它们，没有限制下标的奇偶性。",
+      "nonvacuity": "中心系数 2 与 105 互素，中心系数 6 与 105 共有因子 3。中文公式因此区分了 n 为 1 与 n 为 2。",
+      "quantifiers": "中文约定覆盖所有自然数候选下标，逐个检查中心系数和固定 105。全集上的无穷性由题面对应的集合外层给出。",
+      "scope_and_credit": "最大公因数条件使原问同时约束 105 的三个素因子。Yu 的条件性三素数成果和 Tong 的无条件二素数成果均有各自的明确范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2d620a128fc9d18d37c84977f264465d13dbcc1c848a2949fad6c74103e1378e",
+  "repository": "lean4human/L4H-20261213-093724-E93B-CentralBinomialCoefficientsCoprimeToOneHundredFive",
+  "reviewer_operation": "site-review-lv18Y3oo-6I9UFz3m69JsAkFkULfdyMTklc_pNM7R1g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "独立核对 ErGr80 合著原件第 8 节印刷页 71，对应 PDF 第 67 页。二素数段落的系数写成 2n 选 n，紧随其后的 105 问句下标实际印为 2。按该字面，取 n 等于 105k 加 1，则 2n 选 2 等于 n 乘以（2n 减 1），两个因子都同余于 1，故字面问句立即有肯定答案。Pomerance 作者稿第 4 节开头两段分别明写中心二项式和 Ronald L. Graham 的归属，Yu 在 arXiv 2004.05924v3 的问题 1.1 明写 n 至少为 1、中心二项式及固定的 105。所给 E376 固定页面也明写这一系数和无穷性。由这些明确表述支持当前中心二项式读法。合著作者作为原件作者，Graham 作为提出者，1980 作为已有出处年份。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=67 https://math.dartmouth.edu/~carlp/catalan5.pdf#page=3 https://arxiv.org/html/2004.05924v3#S1.Thmthm1 https://www.erdosproblems.com/376\n\nrevision 3 的管理引文与冻结稿同版。Form 的 open-question、登记的 open-question、学科数论及 Erdős 问题集合均对应文献原问。Yu 定理 2.2 假定径向投影猜想与 Schanuel 猜想，注 2.3 将后者减弱为相关对数比的有理线性无关性。Bloom 和 Croot 固定 v1 的定理 1 需要更强的基数大小条件并允许少量例外位。OEIS A030979 收录合格下标和有限计算。这些引文的结论均未决定固定目标的无条件真值。 https://arxiv.org/html/2004.05924v3#S2.Thmthm2 https://arxiv.org/html/2509.02835v1#Thmtheorem1 https://oeis.org/A030979\n\n1975 年原文第 84 页定理 1 给出二基数数字限制结果，从而覆盖任意两奇素数。Palomar 登记 PALOMAR-2026-12-05-000013 v1 在 2026 年 12 月 5 日记载三素数原问开放，故同版管理引文的 open-as-of 与日期适用。固定提交 0e1c5c5e59fd3a3a17b27e802a59d9578468fb1c 的 palomar/erdos-376/Solution.lean 中，Erdos376.erdos_376.variants.prime 对两个奇素数给出与乘积 p * q 互素的无穷性。原解答及 LICENSE 的 SHA-256 均与登记一致，文件头和许可证均为 Apache-2.0。105 有三个不同素因子，任何两个素数的乘积都无法代入为 105，各二素数集合分别无穷也不足以使共同交集无穷。 https://doi.org/10.2307/2005464 https://data.palomar-registry.org/entries/PALOMAR-2026-12-05-000013-v1.json https://github.com/YuguangTong/formal-conjectures-proofs/blob/0e1c5c5e59fd3a3a17b27e802a59d9578468fb1c/palomar/erdos-376/Solution.lean https://github.com/YuguangTong/formal-conjectures-proofs/blob/0e1c5c5e59fd3a3a17b27e802a59d9578468fb1c/LICENSE\n\nFormal Conjectures 9bc65daced6ad17f08f3fada894af359ce75c38b 第 34 行以同一 Prop 登记 E376，主声明的证明位置是 sorry。审核材料中没有覆盖完整三素数目标的外部证明或否证，现有引文角色符合其覆盖范围。Palomar 的核验记录对应二素数声明。本站对本题成立或不成立的认定须依据固定目标的题仓必需 CI 与同次回执。本次完成的是题源和目标的独立内容审核。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/376.lean#L34",
+  "source_digest": "85de2b5fb0deb9b42d35ab604622ecd40bfd8dae916331dd2ba74c9d91b4ea0e",
+  "target_id": "proposition"
+}
