@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many natural numbers $n$ for which the central binomial coefficient $\\binom{2n}{n}$ is coprime to $105$?",
+      "id": "statement-en",
+      "lean_fragment": "{ (n : ℕ) | n.centralBinom.Coprime 105 }.Infinite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The natural numbers include zero. Coprimality here means that $\\gcd\\!\\left(\\binom{2n}{n},105\\right)=1$.",
+      "id": "assumptions-en",
+      "lean_fragment": "{ (n : ℕ) | n.centralBinom.Coprime 105 }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否有无穷多个自然数 $n$，使得中心二项式系数 $\\binom{2n}{n}$ 与 $105$ 互素？",
+      "id": "statement-zh",
+      "lean_fragment": "{ (n : ℕ) | n.centralBinom.Coprime 105 }.Infinite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "自然数包括零。这里与 $105$ 互素是指 $\\gcd\\!\\left(\\binom{2n}{n},105\\right)=1$。",
+      "id": "assumptions-zh",
+      "lean_fragment": "{ (n : ℕ) | n.centralBinom.Coprime 105 }",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e305fae28a90d047ea9ed58c70207b823abd877c",
+  "reading": {
+    "en": {
+      "contribution": "A proof would find qualifying indices beyond every bound. A disproof would establish that every qualifying index lies below a single bound.",
+      "credit": "Carl Pomerance and Han Yu attribute the question to Ronald L. Graham. Paul Erdős and Graham recorded it in their 1980 monograph, where the question has a different printed lower index. Erdős, Graham, Ruzsa and Straus proved the two-prime result, and Yuguang Tong formalized that case. Yu proved a conditional result for 105.",
+      "motivation": "The integers 3, 5 and 7 are the first three odd primes. Graham’s question asks whether doubling the same index can avoid carries in all three bases for arbitrarily large indices.",
+      "statement": "Are there infinitely many natural numbers $n$ for which the central binomial coefficient $\\binom{2n}{n}$ is coprime to $105$?",
+      "title": "Graham’s binomial coefficients problem on coprimality with 105"
+    },
+    "zh": {
+      "contribution": "证明将说明每个界以外都有合格下标。否证将给出涵盖所有合格下标的统一上界。",
+      "credit": "Carl Pomerance 和 Han Yu 将问题归于 Ronald L. Graham。Paul Erdős 与 Graham 在 1980 年合著中记录了这项提问，印本问句的下标与后来的明确表述有异。Erdős、Graham、Ruzsa 和 Straus 证明了二素数结果，Yuguang Tong 将该结果形式化。Yu 给出了模数 105 的有条件答案。",
+      "motivation": "105 是最小的三个奇素数之积。格雷厄姆问的是，同一个下标在三种进制下与自身相加都无进位的情形，是否会在任意大的下标处出现。",
+      "statement": "是否有无穷多个自然数 $n$，使得中心二项式系数 $\\binom{2n}{n}$ 与 $105$ 互素？",
+      "title": "格雷厄姆关于中心二项式系数与 105 互素的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093724-E93B-CentralBinomialCoefficientsCoprimeToOneHundredFive",
+  "review_scope": {
+    "boundary_cases": "Yu 采用 n 至少为 1。Mathlib 还包含 n 等于 0，此时中心二项式值为 1。添加或删除这个单点都保持无穷性的真值。",
+    "correspondence": {
+      "conclusion": "集合 Infinite 等价于任给自然数界 B 都有 n 大于 B 且合格。其否定等价于存在 B，使每个大于 B 的 n 都不合格。",
+      "correspondence": "英文和中文的题面、自然数约定及互素公式与 revision 3 管理回读一致。指定 KaTeX 0.19.1 严格渲染每份文本的九处公式，核对了二项式上方的 2n、下方的 n、105 和最大公因数等于 1。Lean 命题与固定 E376 声明的命题字面一致。",
+      "definitions": "集合元素 n 的类型是 ℕ。n.centralBinom 取 2n 选 n，Nat.Coprime 对应自然数最大公因数等于 1。固定常数 105 等于 3、5、7 的乘积。",
+      "hypotheses": "题目固定模数 105。自然数类型和最大公因数等式界定合格下标。命题的外层无额外猜想、素数变量或其他前提。",
+      "reviewer": "site-review-lv18Y3oo-6I9UFz3m69JsAkFkULfdyMTklc_pNM7R1g",
+      "scope": "目标覆盖 E376 的中心二项式问句。二素数结果只约束两个基数。Yu 定理 2.2 的三素数结论依赖额外猜想。Bloom 和 Croot 的大基数近似结果允许例外位。",
+      "source_statement": "ErGr80 第 8 节印刷页 71 在二素数结果后问模数 105 的无穷性，该问句所印二项式下标为 2。Pomerance 第 4 节、Yu 的问题 1.1 和 E376 的固定版本均以 2n 选 n 明写格雷厄姆的提问。冻结稿保留了这处版本差异。"
+    },
+    "dependencies": "目标由 Mathlib 的自然数中心二项式、互素和集合无穷性表达。Kummer 判据解释三种进制的含义。Formal Conjectures 的主声明用 sorry 占位，Palomar 的二素数解答只作背景。",
+    "domains": "n 与用于说明无界性的 B 都在自然数中取值。模数是固定自然数 105，3、5、7 只是对它的分解。",
+    "nonvacuity": "n 等于 1 时中心二项式为 2，确实与 105 互素。n 等于 2 时系数为 6，最大公因数为 3。条件确实筛选了下标，有限个算例无法决定集合是否无穷。",
+    "preparer": "site-publication-e305fae28a90d047ea9ed58c70207b823abd877c",
+    "reviewer": "site-review-lv18Y3oo-6I9UFz3m69JsAkFkULfdyMTklc_pNM7R1g",
+    "source_sha256": "85de2b5fb0deb9b42d35ab604622ecd40bfd8dae916331dd2ba74c9d91b4ea0e",
+    "target_digest": "193f6d1b942b2e3b01ef66cb692cc2fb23e44818202ac72912cecce2e5c214bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "ErGr80, section 8, printed p. 71, the question immediately after the two-prime result. The central-binomial reading is explicit in Pomerance, section 4, and Yu, Question 1.1.",
+    "path": "README.md",
+    "prior_credit": "Pomerance and Yu attribute the question to Ronald L. Graham. Erdős, Graham, Ruzsa and Straus proved the two-prime case. Yuguang Tong formalized that case in Lean. Yu gave a conditional affirmative result for the three specified primes.",
+    "revision": "e305fae28a90d047ea9ed58c70207b823abd877c",
+    "sha256": "85de2b5fb0deb9b42d35ab604622ecd40bfd8dae916331dd2ba74c9d91b4ea0e"
+  },
+  "source_digest": "85de2b5fb0deb9b42d35ab604622ecd40bfd8dae916331dd2ba74c9d91b4ea0e",
+  "sources": {
+    "README.md": {
+      "sha256": "85de2b5fb0deb9b42d35ab604622ecd40bfd8dae916331dd2ba74c9d91b4ea0e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n{ (n : ℕ) | n.centralBinom.Coprime 105 }.Infinite\n)\n",
+    "state": "preparing",
+    "target_digest": "193f6d1b942b2e3b01ef66cb692cc2fb23e44818202ac72912cecce2e5c214bf"
+  },
+  "target_id": "proposition"
+}

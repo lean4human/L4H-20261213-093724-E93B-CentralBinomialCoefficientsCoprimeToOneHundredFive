@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "193f6d1b942b2e3b01ef66cb692cc2fb23e44818202ac72912cecce2e5c214bf",
-      "source": {
-        "revision": "e305fae28a90d047ea9ed58c70207b823abd877c",
-        "path": "README.md",
-        "sha256": "85de2b5fb0deb9b42d35ab604622ecd40bfd8dae916331dd2ba74c9d91b4ea0e",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "ErGr80, section 8, printed p. 71, the question immediately after the two-prime result. The central-binomial reading is explicit in Pomerance, section 4, and Yu, Question 1.1.",
-        "prior_credit": "Pomerance and Yu attribute the question to Ronald L. Graham. Erdős, Graham, Ruzsa and Straus proved the two-prime case. Yuguang Tong formalized that case in Lean. Yu gave a conditional affirmative result for the three specified primes."
-      },
       "reading": {
         "en": {
           "statement": "Are there infinitely many natural numbers $n$ for which the central binomial coefficient $\\binom{2n}{n}$ is coprime to $105$?",
@@ -36,7 +23,44 @@
           "title": "格雷厄姆关于中心二项式系数与 105 互素的问题",
           "value": "证明将说明，无论给定多大的界，都有超过该界的下标在三种进制下倍加时同时无进位。否证将说明这类下标存在统一上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Yu 采用 n 至少为 1。Mathlib 还包含 n 等于 0，此时中心二项式值为 1。添加或删除这个单点都保持无穷性的真值。",
+        "correspondence": {
+          "conclusion": "集合 Infinite 等价于任给自然数界 B 都有 n 大于 B 且合格。其否定等价于存在 B，使每个大于 B 的 n 都不合格。",
+          "correspondence": "英文和中文的题面、自然数约定及互素公式与 revision 3 管理回读一致。指定 KaTeX 0.19.1 严格渲染每份文本的九处公式，核对了二项式上方的 2n、下方的 n、105 和最大公因数等于 1。Lean 命题与固定 E376 声明的命题字面一致。",
+          "definitions": "集合元素 n 的类型是 ℕ。n.centralBinom 取 2n 选 n，Nat.Coprime 对应自然数最大公因数等于 1。固定常数 105 等于 3、5、7 的乘积。",
+          "hypotheses": "题目固定模数 105。自然数类型和最大公因数等式界定合格下标。命题的外层无额外猜想、素数变量或其他前提。",
+          "reviewer": "site-review-lv18Y3oo-6I9UFz3m69JsAkFkULfdyMTklc_pNM7R1g",
+          "scope": "目标覆盖 E376 的中心二项式问句。二素数结果只约束两个基数。Yu 定理 2.2 的三素数结论依赖额外猜想。Bloom 和 Croot 的大基数近似结果允许例外位。",
+          "source_statement": "ErGr80 第 8 节印刷页 71 在二素数结果后问模数 105 的无穷性，该问句所印二项式下标为 2。Pomerance 第 4 节、Yu 的问题 1.1 和 E376 的固定版本均以 2n 选 n 明写格雷厄姆的提问。冻结稿保留了这处版本差异。"
+        },
+        "dependencies": "目标由 Mathlib 的自然数中心二项式、互素和集合无穷性表达。Kummer 判据解释三种进制的含义。Formal Conjectures 的主声明用 sorry 占位，Palomar 的二素数解答只作背景。",
+        "domains": "n 与用于说明无界性的 B 都在自然数中取值。模数是固定自然数 105，3、5、7 只是对它的分解。",
+        "evidence": {
+          "audit_sha256": "13247e77823d14002ad73e60b3b6b65e7acbc2da5fd6db773fc1a92ccc67042c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d620a128fc9d18d37c84977f264465d13dbcc1c848a2949fad6c74103e1378e"
+        },
+        "nonvacuity": "n 等于 1 时中心二项式为 2，确实与 105 互素。n 等于 2 时系数为 6，最大公因数为 3。条件确实筛选了下标，有限个算例无法决定集合是否无穷。",
+        "preparer": "site-publication-e305fae28a90d047ea9ed58c70207b823abd877c",
+        "reviewer": "site-review-lv18Y3oo-6I9UFz3m69JsAkFkULfdyMTklc_pNM7R1g",
+        "source_sha256": "85de2b5fb0deb9b42d35ab604622ecd40bfd8dae916331dd2ba74c9d91b4ea0e",
+        "target_digest": "193f6d1b942b2e3b01ef66cb692cc2fb23e44818202ac72912cecce2e5c214bf"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "ErGr80, section 8, printed p. 71, the question immediately after the two-prime result. The central-binomial reading is explicit in Pomerance, section 4, and Yu, Question 1.1.",
+        "path": "README.md",
+        "prior_credit": "Pomerance and Yu attribute the question to Ronald L. Graham. Erdős, Graham, Ruzsa and Straus proved the two-prime case. Yuguang Tong formalized that case in Lean. Yu gave a conditional affirmative result for the three specified primes.",
+        "revision": "e305fae28a90d047ea9ed58c70207b823abd877c",
+        "sha256": "85de2b5fb0deb9b42d35ab604622ecd40bfd8dae916331dd2ba74c9d91b4ea0e"
+      },
+      "state": "ready",
+      "target_digest": "193f6d1b942b2e3b01ef66cb692cc2fb23e44818202ac72912cecce2e5c214bf"
     }
   }
 }
